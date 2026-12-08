@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP - Sentiment Analyzer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#FDF4FF}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#9333EA,#EC4899);color:#fff;border-radius:0 0 30px 30px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;min-height:80px}
+.btn{background:#9333EA;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer;margin-top:10px}
+.tag{display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin:3px;background:#F3E8FF}
+</style>
+</head>
+<body>
+<div class="top"><h1>🤖 NLP - Sentiment Analyzer</h1><p>Natural Language Processing Project</p></div>
+<div class="box">
+<div class="card"><h2>Type Any Sentence</h2><p>Example: I love this movie, it is amazing!</p><br>
+<textarea id="nlpText" placeholder="Type here - Eg: I love Infosys, interview was great!"></textarea>
+<button class="btn" onclick="analyzeNLP()">Analyze Sentiment 🔍</button>
+<p id="nlpResult" style="font-size:22px;font-weight:bold;margin-top:14px;"></p>
+<p id="nlpScore" style="color:#64748B;"></p>
+<div id="nlpTokens" style="margin-top:10px;"></div>
+</div>
+<div class="card"><h2>How NLP Works? - 3 Steps</h2><p style="text-align:left;"><b>1. Tokenization:</b> Sentence -> Words<br><b>2. Stop Words Removal:</b> Remove is, the, a, was<br><b>3. Sentiment Words:</b> love, great, happy = Positive | bad, hate, sad = Negative</p></div>
+<div class="card"><h2>Try These</h2><button class="btn" style="background:#16A34A;" onclick="tryNLP('I love this product, it is amazing and awesome!')">😍 Positive Example</button><br><br><button class="btn" style="background:#DC2626;" onclick="tryNLP('I hate this, it is very bad and terrible!')">😡 Negative Example</button></div>
+</div>
+<script>
+let pos=['love','great','amazing','awesome','happy','good','best','excellent','beautiful','nice','wonderful','fantastic'];
+let neg=['hate','bad','terrible','sad','awful','worst','poor','boring','angry','disappoint','ugly','horrible'];
+function tryNLP(t){document.getElementById('nlpText').value=t;analyzeNLP();}
+function analyzeNLP(){
+let txt=document.getElementById('nlpText').value.toLowerCase();
+if(!txt){alert('Type a sentence');return;}
+let tokens=txt.replace(/[^\w\s]/g,'').split(/\s+/);
+let stop=['is','the','a','an','was','it','this','very','and','i'];
+let clean=tokens.filter(w=>!stop.includes(w));
+let p=clean.filter(w=>pos.includes(w)).length;
+let n=clean.filter(w=>neg.includes(w)).length;
+let res=p>n?'😍 POSITIVE':n>p?'😡 NEGATIVE':'😐 NEUTRAL';
+let col=p>n?'#16A34A':n>p?'#DC2626':'#64748B';
+document.getElementById('nlpResult').innerText=res;
+document.getElementById('nlpResult').style.color=col;
+document.getElementById('nlpScore').innerText='Positive Words: '+p+' | Negative Words: '+n+' | Total Tokens: '+clean.length;
+document.getElementById('nlpTokens').innerHTML='Tokens: '+clean.map(w=>`<span class="tag">${w}</span>`).join('');
+}
+</script>
+</body>
+</html>
